@@ -1,0 +1,110 @@
+long2021:
+  type: article
+  title: "A Lightweight Design for Serverless Function as a Service"
+  author:
+    - Long, Ju
+    - Tai, Hung-Ying
+    - Hsieh, Shen-Ta
+    - Yuan, Michael Juntao
+  date: 2021-01
+  parent:
+    type: periodical
+    title: "IEEE Software"
+    volume: 38
+    issue: 1
+  page-range: 75-80
+  doi: "10.1109/MS.2020.3028991"
+
+wasmedge:
+  type: web
+  title: "WasmEdge: A lightweight, high-performance, and extensible WebAssembly runtime"
+  author: "WasmEdge Runtime"
+  url: https://github.com/WasmEdge/WasmEdge
+  date: 2026-04-09
+
+shillaker2020:
+  type: article
+  title: "Faasm: Lightweight Isolation for Efficient Stateful Serverless Computing"
+  author:
+    - Shillaker, Simon
+    - Pietzuch, Peter
+  date: 2020
+  parent:
+    type: proceedings
+    title: "Proceedings of the 2020 USENIX Annual Technical Conference (USENIX ATC 20)"
+  page-range: 419-433
+
+agache2020:
+  type: article
+  title: "Firecracker: Lightweight Virtualization for Serverless Applications"
+  author:
+    - Agache, Alexandru
+    - Brooker, Marc
+    - Florescu, Alexandra
+    - Iordache, Andrei
+    - Liguori, Anthony
+    - Neugebauer, Rolf
+    - Piwonka, Phil
+    - Popa, Diana-Maria
+  date: 2020
+  parent:
+    type: proceedings
+    title: "Proceedings of the 17th USENIX Symposium on Networked Systems Design and Implementation (NSDI 20)"
+  page-range: 419-434
+
+jonas2019:
+  type: article
+  title: "Cloud Programming Simplified: A Berkeley View on Serverless Computing"
+  author:
+    - Jonas, Eric
+    - Schleier-Smith, Johann
+    - Sreekanti, Vikram
+    - Tsai, Chia-Che
+    - Khandelwal, Anurag
+    - Pu, Qifan
+    - Shankar, Vaishaal
+    - Carreira, Joao
+    - Krauth, Karl
+    - Yadwadkar, Neeraja
+    - Gonzalez, Joseph E.
+    - Popa, Raluca Ada
+    - Stoica, Ion
+    - Patterson, David A.
+  date: 2019-02
+  parent:
+    type: periodical
+    title: "UC Berkeley Technical Report UCB/EECS-2019-3"
+
+kjorveziroski2023:
+  type: article
+  title: "WebAssembly as an Enabler for Next Generation Serverless Computing"
+  author:
+    - Kjorveziroski, Vojdan
+    - Filiposka, Sonja
+  date: 2023
+  parent:
+    type: periodical
+    title: "Journal of Grid Computing"
+    volume: 21
+  doi: "10.1007/s10723-023-09669-8"
+
+cncf2023:
+  type: web
+  title: "State of WebAssembly 2023"
+  author: "Cloud Native Computing Foundation"
+  url: https://www.cncf.io/blog/2023/09/06/added-flexibility-and-better-performance-are-driving-new-use-cases-for-webassembly/
+  date: 2023-09
+
+w3c2019:
+  type: web
+  title: "WebAssembly Specification"
+  author: "W3C WebAssembly Working Group"
+  url: https://webassembly.github.io/spec/
+  date: 2019
+
+gouy2020:
+  type: web
+  title: "The Computer Language Benchmarks Game"
+  author: "Gouy, Isaac"
+  url: https://benchmarksgame-team.pages.debian.net/benchmarksgame/
+  date: 2020

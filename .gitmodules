@@ -1,0 +1,3 @@
+[submodule "wasmedge"]
+	path = wasmedge
+	url = https://github.com/wasmedge/wasmedge
