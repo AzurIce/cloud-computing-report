@@ -39,13 +39,19 @@
           p:
           p.rust-bin.nightly.latest.default.override {
             extensions = [ "rust-src" ];
+            targets = [ "wasm32-wasip1" ];
           }
         );
       in
       {
         devShells.default = craneLib.devShell {
           buildInputs = [ ];
-          packages = [ pkgs.typst ];
+          packages = with pkgs; [
+            typst
+            wasmedge
+            docker
+            python3
+          ];
         };
       }
     );

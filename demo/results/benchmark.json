@@ -1,0 +1,32 @@
+{
+  "wasmedge_interpreter": {
+    "cold_start_avg_ms": 53,
+    "peak_memory_kb": 27440,
+    "size_bytes": 133063,
+    "size_kb": 129,
+    "fib42_ns": 5000,
+    "fib10m_ns": 658516000,
+    "sort100k_ns": 299673000,
+    "json10k_ns": 565415000
+  },
+  "wasmedge_aot": {
+    "cold_start_avg_ms": 16,
+    "peak_memory_kb": 24656,
+    "size_bytes": 296561,
+    "size_kb": 289,
+    "fib42_ns": 0,
+    "fib10m_ns": 2773000,
+    "sort100k_ns": 1434000,
+    "json10k_ns": 6934000
+  },
+  "docker_native": {
+    "cold_start_avg_ms": 223,
+    "peak_memory": "1.118GiB / 15.65GiB",
+    "peak_memory_kb": 1172307,
+    "image_size": "107MB",
+    "fib42_ns": 250,
+    "fib10m_ns": 3898604,
+    "sort100k_ns": 1795994,
+    "json10k_ns": 3802190
+  }
+}
