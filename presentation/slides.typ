@@ -4,9 +4,9 @@
 #show: metropolis-theme.with(
   aspect-ratio: "16-9",
   config-info(
-    title: [WasmEdge: Lightweight Serverless Runtime],
-    subtitle: [Performance Advantages of WebAssembly in FaaS],
-    author: [Cloud Computing Assignment 2],
+    title: [Serverless Computing:\ Challenges, Opportunities, and\ Cutting-Edge Applications],
+    // subtitle: [Performance Advantages of WebAssembly in FaaS],
+    author: [Cloud Computing Assignment 2 --- Group 9],
     date: datetime(year: 2026, month: 4, day: 12),
     institution: [Beijing Jiaotong University],
   ),
@@ -14,128 +14,252 @@
 
 #title-slide()
 
-== The Cold Start Problem
+// ============================================================
+// Part 1: Serverless 全景
+// ============================================================
+
+== What is Serverless Computing?
 
 #slide[
   #grid(
     columns: (1fr, 1fr),
     gutter: 2em,
     [
-      *Traditional Container Issues*
-      - Cold start: 500ms - 10s
-      - Memory: 50MB - 200MB
-      - Image size: 100MB+
-      - Poor resource utilization
+      *Cloud Evolution*
+      - IaaS #sym.arrow PaaS #sym.arrow *FaaS*
+      - From managing machines to writing functions
+      - Event-driven, auto-scaling, pay-per-use
+
+      #v(1em)
+
+      *Core Promise*
+      - Zero infrastructure management
+      - Sub-second billing granularity
+      - Infinite elasticity (in theory)
     ],
     [
-      *Business Impact*
-      - Slow first request
-      - High cost (memory billing)
-      - Slow scaling
-      - Edge limitations
+      *Key Platforms*
+      - AWS Lambda (2014)
+      - Azure Functions
+      - Google Cloud Functions
+      - Cloudflare Workers
+      - Open-source: OpenFaaS, Knative
+
+      #v(1em)
+
+      *Adoption*: real-time analytics, IoT, AI inference, microservices
     ]
   )
+]
 
-  #v(2em)
+// ============================================================
+// Part 2: 核心挑战（综合多篇论文）
+// ============================================================
+
+== Key Challenges in Serverless
+
+#slide[
+  #table(
+    columns: (auto, 1fr, auto),
+    align: (center, left, center),
+    stroke: 0.5pt + rgb("#bdc3c7"),
+    [*Challenge*], [*Description*], [*Source*],
+    [Cold Start], [Function init delay: 0.3s -- 7s depending on region, runtime, config], [Tang \[4\]],
+    [State Management], [Stateless design forces external storage; repeated data shipping], [Yang \[3\]],
+    [Data Locality], ["Data Shipping" bottleneck: data transfer cost dominates compute], [Yang \[3\]],
+    [Resource Scheduling], [Static heuristics fail under dynamic, heterogeneous workloads], [Yin \[6\]],
+    [Hardware Utilization], [No adaptive CPU/GPU switching for AI workloads], [Qi \[2\]],
+    [Ecosystem Maturity], [Vendor lock-in, debugging complexity, monitoring gaps], [Zhang \[1\]],
+  )
+
+  #v(1em)
 
   #align(center)[
-    #text(size: 1.3em, fill: rgb("#e74c3c"), weight: "bold")[
-      Core Conflict: Isolation vs. Fast Startup
+    #text(size: 1.2em, fill: rgb("#e74c3c"), weight: "bold")[
+      The core tension: Abstraction & Isolation vs. Performance & Flexibility
     ]
   ]
 ]
 
-== WasmEdge Solution
+// ============================================================
+// Part 3: 冷启动 — 生产环境深度剖析
+// ============================================================
+
+== Cold Start: A Production-Scale View
 
 #slide[
+  *Huawei YuanRong* --- 31 days, 1.85B requests, 11.9M cold starts #text(size: 0.85em)[\[4\]]
+
+  #v(0.3em)
+
   #grid(
     columns: (1fr, 1fr),
     gutter: 2em,
     [
-      *WebAssembly Features*
-      - Sandbox isolation
-      - Near-native performance (AOT)
-      - Tiny binaries (#sym.lt 200KB)
-      - Fast instantiation (#sym.lt 50ms)
-      - Cross-platform portability
+      *Cold Start Components*
+      + Pod allocation
+      + Code deployment
+      + Dependency deployment
+      + Scheduling overhead
+
+      Regional latency: *0.3s -- 7s*
     ],
     [
-      *WasmEdge Advantages*
-      - CNCF hosted project
-      - WASI + networking support
-      - Rust/C/C++/Go compatible
-      - AOT compilation to native code
-      - Production deployments worldwide
+      *Key Insights*
+      - Timer triggers: 60% of functions, only 5% of pods
+      - Larger configs #sym.arrow 2--5#sym.times longer cold starts
+      - 20% of pods: useful time #sym.lt cold start time
+      - Cross-region peaks enable load balancing
+
+      *Optimization*: predictive pre-warming, region-aware scheduling
     ]
   )
+]
 
-  #v(2em)
+// ============================================================
+// Part 4: 新兴解决方案概览
+// ============================================================
+
+== Emerging Solutions Landscape
+
+#slide[
+  #grid(
+    columns: (1fr, 1fr, 1fr),
+    gutter: 1.5em,
+    [
+      *Hardware Acceleration*
+      #text(size: 0.85em)[Gaia Framework \[2\]]
+
+      - AST analysis at deploy time
+      - Dynamic CPU#sym.arrow.l.r GPU switching
+      - 95% latency reduction for AI
+      - Avoids wasteful GPU usage
+    ],
+    [
+      *Intelligent Scheduling*
+      #text(size: 0.85em)[MiCo Framework \[6\]]
+
+      - LLM-generated policies
+      - Policy mining + composition
+      - 96.9% performance ratio
+      - Re-discovers scheduling principles
+    ],
+    [
+      *Lightweight Runtimes*
+      #text(size: 0.85em)[WebAssembly / WasmEdge \[5\]]
+
+      - Opcode-level sandbox isolation
+      - Cold start #sym.lt 1ms (vs 500ms)
+      - Image #sym.lt 6MB (vs 188MB)
+      - Near-native AOT performance
+    ],
+  )
+
+  #v(0.8em)
 
   #align(center)[
     #box(
-      fill: rgb("#ecf0f1"),
-      inset: 1.2em,
+      fill: rgb("#e8f8f5"),
+      inset: 0.8em,
       radius: 0.5em,
-      [
-        *Design Philosophy*: Lightweight runtime + WASM isolation = Ideal FaaS infrastructure
-      ]
+      [Three complementary directions: *smarter hardware*, *smarter scheduling*, *lighter runtimes*]
     )
   ]
 ]
 
-== Architecture Comparison
+// ============================================================
+// Part 5: 聚焦 WasmEdge
+// ============================================================
+
+== Focus: Why WebAssembly for Serverless?
 
 #slide[
   #grid(
     columns: (1fr, 1fr),
-    gutter: 3em,
+    gutter: 2em,
     [
-      *Docker Container*
+      *The Cold Start Bottleneck*
+      - Traditional: Docker (500ms--10s), Firecracker (~125ms)
+      - Root cause: OS-level virtualization overhead
+      - Guest OS libs, container runtime layers
+      - Heavy images slow deployment & scaling
 
-      ```
-      ┌──────────────────┐
-      │   Application    │
-      ├──────────────────┤
-      │   Guest OS Libs  │
-      ├──────────────────┤
-      │   Container RT   │
-      ├──────────────────┤
-      │   Host Kernel    │
-      └──────────────────┘
-      ```
+      #v(1em)
 
-      Full OS userspace overhead
+      *What We Need*
+      - Fast isolation without OS overhead
+      - Tiny artifacts for instant deployment
+      - Cross-platform portability
     ],
     [
-      *WasmEdge Runtime*
+      *WebAssembly's Answer*
+      - Software-based fault isolation (no guest OS)
+      - Capability-based security via WASI
+      - Bytecode format: compile once, run anywhere
+      - Deterministic execution model
 
-      ```
-      ┌──────────────────┐
-      │   WASM Module    │
-      ├──────────────────┤
-      │   WasmEdge RT    │
-      ├──────────────────┤
-      │   Host Kernel    │
-      └──────────────────┘
-      ```
+      #v(1em)
 
-      Direct syscalls via WASI
+      #box(
+        fill: rgb("#ecf0f1"),
+        inset: 1em,
+        radius: 0.5em,
+        [
+          #text(size: 0.9em)[
+            _"If WASM+WASI existed in 2008, we wouldn't have needed Docker."_\
+            --- Solomon Hykes, Docker Founder
+          ]
+        ]
+      )
     ]
   )
-
-  #v(2em)
-
-  #align(center)[
-    #text(size: 1.2em, fill: rgb("#3498db"), weight: "bold")[
-      Fewer Layers → Lower Overhead → Better Performance
-    ]
-  ]
 ]
+
+== WasmEdge: Architecture & Features
+
+#slide[
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 2em,
+    [
+      *Runtime Pipeline*
+      ```
+      ┌─────────────────────────┐
+      │   .wasm Module          │
+      ├──────────┬──────────────┤
+      │  Loader  → Validator    │
+      ├──────────┴──────────────┤
+      │  Executor (Interp/AOT)  │
+      ├─────────────────────────┤
+      │  LLVM AOT Backend       │
+      ├─────────────────────────┤
+      │  Host OS (via WASI)     │
+      └─────────────────────────┘
+      ```
+
+      Fewer layers than Docker: no Guest OS, no Container RT
+    ],
+    [
+      *Key Features*
+      - CNCF hosted project (2021)
+      - LLVM-based AOT/JIT (not Cranelift)
+      - BLAKE3 cache for compiled artifacts
+      - Plugin ecosystem:
+        - WASI-NN (TensorFlow, PyTorch, llama.cpp)
+        - FFmpeg, eBPF extensions
+      - Rust / C / C++ / Go / JS support
+    ]
+  )
+]
+
+// ============================================================
+// Part 6: Demo & Benchmark
+// ============================================================
 
 == Live Demo: Serverless Function
 
 #slide[
-  *Demo: Same Rust code, three runtimes*
+  *Same Rust code, three runtimes*
 
   #v(0.3em)
 
@@ -175,7 +299,7 @@
       fill: rgb("#d5f4e6"),
       inset: 0.8em,
       radius: 0.5em,
-      [Cold start is the FaaS bottleneck. WasmEdge AOT wins by ~14x.],
+      [Cold start is the FaaS bottleneck. WasmEdge AOT: *~14x faster* than Docker.],
     )
   ]
 ]
@@ -190,9 +314,9 @@
       stroke: 0.5pt + rgb("#bdc3c7"),
       [*Metric*], [*WE Interp.*], [*WE AOT*], [*Docker*], [*Best vs Docker*],
       [Cold Start], [~53ms], [#text(fill: rgb("#27ae60"), weight: "bold")[~16ms]], [~223ms], [#text(fill: rgb("#27ae60"), weight: "bold")[14x faster]],
-      [fib(10M)], [658ms], [#text(fill: rgb("#27ae60"), weight: "bold")[2.8ms]], [3.9ms], [AOT ≈ Native],
-      [Sort 100K], [300ms], [#text(fill: rgb("#27ae60"), weight: "bold")[1.4ms]], [1.8ms], [AOT ≈ Native],
-      [JSON 10K], [565ms], [6.9ms], [#text(fill: rgb("#27ae60"), weight: "bold")[3.8ms]], [AOT ≈ Native],
+      [fib(10M)], [658ms], [#text(fill: rgb("#27ae60"), weight: "bold")[2.8ms]], [3.9ms], [AOT #sym.approx Native],
+      [Sort 100K], [300ms], [#text(fill: rgb("#27ae60"), weight: "bold")[1.4ms]], [1.8ms], [AOT #sym.approx Native],
+      [JSON 10K], [565ms], [6.9ms], [#text(fill: rgb("#27ae60"), weight: "bold")[3.8ms]], [AOT #sym.approx Native],
       [Memory (RSS)], [~27MB], [~24MB], [~3MB], [App only],
       [Artifact], [#text(size: 0.85em)[129 KB]], [#text(size: 0.85em)[289 KB]], [#text(size: 0.85em)[107 MB]], [#text(fill: rgb("#27ae60"), weight: "bold")[370x smaller]],
     )
@@ -203,99 +327,118 @@
   *Key Findings*:
   - AOT WasmEdge cold start is *14x faster* than Docker
   - AOT compute performance is near-native (sort, fib)
-  - Artifact is 370x smaller — faster deployment, less storage
-
-  #v(0.5em)
-
-  #align(center)[
-    #text(size: 1.1em, fill: rgb("#2980b9"), weight: "bold")[
-      Cold start is the FaaS bottleneck, and WasmEdge AOT solves it
-    ]
-  ]
+  - Artifact is 370x smaller --- faster deployment, less storage
 ]
 
-== Paper Validation: Long et al. (2021)
+// ============================================================
+// Part 7: 论文验证 + 对比
+// ============================================================
+
+== Validation: Long et al. (2021) vs. Our Demo
 
 #slide[
-  #align(center)[
-    #text(size: 1.1em, style: "italic")[
-      "A Lightweight Design for Serverless Function as a Service"
-    ]
-
-    IEEE Software, Vol.38, No.1
-  ]
-
-  #v(1.5em)
-
   #grid(
     columns: (1fr, 1fr),
     gutter: 3em,
     [
-      *Paper Results*
-      - Docker: ~500ms (Linux)
-      - Firecracker: ~125ms
-      - WasmEdge: ~50ms
+      *Paper Results* #text(size: 0.85em)[(Linux, AWS/Azure)]
+      #v(0.5em)
+
+      #table(
+        columns: (auto, auto),
+        align: (left, center),
+        stroke: 0.5pt + rgb("#bdc3c7"),
+        [*Runtime*], [*Cold Start*],
+        [Docker], [~500ms],
+        [Firecracker], [~125ms],
+        [SSVM (WasmEdge)], [#sym.lt 1ms],
+      )
+
+      #v(0.5em)
+
+      Image size: Docker 188MB vs. SSVM #sym.lt 6MB
+
+      SSVM achieves *500#sym.times* faster cold start
     ],
     [
-      *Our Demo (macOS)*
-      - Docker: ~223ms ✓
-      - WasmEdge Interp.: ~53ms ✓
-      - WasmEdge AOT: ~16ms ✓
-      - *Trend confirmed!*
+      *Our Demo Results* #text(size: 0.85em)[(macOS)]
+      #v(0.5em)
+
+      #table(
+        columns: (auto, auto),
+        align: (left, center),
+        stroke: 0.5pt + rgb("#bdc3c7"),
+        [*Runtime*], [*Cold Start*],
+        [Docker], [~223ms],
+        [WasmEdge Interp.], [~53ms],
+        [WasmEdge AOT], [~16ms],
+      )
+
+      #v(0.5em)
+
+      Artifact: Docker 107MB vs. Wasm 289KB
+
+      *Trend confirmed!*
     ]
   )
 
-  #v(2em)
+  #v(1em)
 
   #align(center)[
     #box(
       fill: rgb("#d5f4e6"),
-      inset: 1em,
+      inset: 0.8em,
       radius: 0.5em,
       [
         #text(fill: rgb("#27ae60"), weight: "bold")[
-          ✓ Demo validates the paper's key performance metrics
+          #sym.checkmark Demo validates the paper's key finding: Wasm dramatically reduces cold start
         ]
       ]
     )
   ]
 ]
 
-== Use Cases and Limitations
+// ============================================================
+// Part 8: 未来展望 + 总结
+// ============================================================
+
+== Future: Toward a Holistic Serverless Ecosystem
 
 #slide[
   #grid(
     columns: (1fr, 1fr),
     gutter: 2em,
     [
-      *Ideal For*
-      - Edge computing (resource-constrained)
-      - FaaS platforms (frequent cold starts)
-      - Microservices (lightweight deployment)
-      - IoT devices (embedded scenarios)
-      - Multi-tenancy (secure isolation)
+      *Converging Trends*
+      - *WASI standardization* & Component Model
+      - *Hybrid architectures*: serverless + clusters
+      - *Hardware-aware* runtimes (GPU, FPGA)
+      - *AI-driven scheduling* (LLM policies)
+      - *Stateful serverless* (near-data computing)
 
       #v(0.5em)
 
-      *Production Examples*
-      - Cloudflare Workers
-      - Fastly Compute\@Edge
-      - Vercel Edge Functions
+      *WasmEdge's Position*: Edge (Cloudflare, Fastly, Vercel), K8s integration, AI inference (WASI-NN)
     ],
     [
-      *Current Limitations*
-      - Ecosystem maturity
-      - Debugging tools
-      - WASI standard evolution
-      - Language support (mainly Rust/C/C++)
-      - Legacy app migration cost
+      *Not a Replacement, but Complementary*
+
+      #table(
+        columns: (auto, auto),
+        align: (left, left),
+        stroke: 0.5pt + rgb("#bdc3c7"),
+        [*Best for Wasm*], [*Needs Containers*],
+        [Edge / CDN logic], [Full OS required],
+        [FaaS (cold starts)], [Kernel features],
+        [Microservices], [Monolithic apps],
+        [IoT / embedded], [Legacy migration],
+      )
 
       #v(0.5em)
 
-      *Not Suitable For*
-      - Full OS environment required
-      - Kernel-specific features
-      - Large monolithic apps
+      #text(size: 0.9em, style: "italic")[
+        Future = light runtimes + smart scheduling + hybrid deployment
+      ]
     ]
   )
 ]
@@ -303,30 +446,25 @@
 == Summary
 
 #slide[
-  *Key Conclusions*
+  *Group Findings*
 
-  1. *Cold start*: WasmEdge AOT is 14x faster than Docker — the FaaS bottleneck
-  2. *Compute*: AOT closes the gap — near-native performance on real workloads
-  3. *Artifact*: 370x smaller — faster deployment, less storage
+  + *Cold start is THE bottleneck* --- production data (1.85B requests) confirms 0.3s--7s variance
+  + *Multiple solution fronts*: hardware accel. (Gaia), LLM scheduling (MiCo), lightweight runtimes (WasmEdge)
+  + *WasmEdge AOT*: 14x faster cold start, near-native compute, 370x smaller artifacts
+  + *Serverless is complementary* --- hybrid architectures are the future
 
-  #v(1em)
-
-  *Future Trends*: WASI standardization, Component Model, more language support, Kubernetes integration
-
-  #v(1.5em)
+  #v(0.8em)
 
   #align(center)[
-    #box(
-      fill: rgb("#e8f8f5"),
-      inset: 1em,
-      radius: 0.5em,
-      [
-        #text(size: 1em, weight: "bold")[
-          "If WASM+WASI existed in 2008, we wouldn't have needed Docker."
-        ]
-        #text(size: 0.85em)[ — Solomon Hykes, Docker Founder]
-      ]
-    )
+    #text(size: 0.7em)[
+      *References*:
+      \[1\] Shafiei et al. ACM Comp. Surveys 2022 ·
+      \[2\] Reisecker et al. BDCAT 2025 ·
+      \[3\] Besozzi et al. IEEE Access 2025 ·
+      \[4\] Joosen et al. EuroSys 2025 ·
+      \[5\] Long et al. IEEE Software 2021 ·
+      \[6\] Wu et al. IMC 2025
+    ]
   ]
 ]
 
@@ -348,10 +486,8 @@
 
     #v(2em)
 
-    #grid(
-      columns: (auto, auto),
-      gutter: 3em,
-      [*Reference*: Long et al. (2021) IEEE Software],
-    )
+    #text(size: 0.9em)[
+      Demo source: #link("https://github.com/AzurIce/cloud-computing-report")[github.com/AzurIce/cloud-computing-report]
+    ]
   ]
 ]
