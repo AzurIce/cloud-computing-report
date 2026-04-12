@@ -9,16 +9,19 @@ build-wasm:
     cargo build --target {{ wasm_target }} --release
     cp target/{{ wasm_target }}/release/{{ bin_name }}.wasm {{ wasm_bin }}
     @echo "Built: {{ wasm_bin }}"
+    @du -h {{ wasm_bin }}
 
 # Build WASM AOT binary (requires wasmedge)
 build-aot: build-wasm
     wasmedge compile {{ wasm_bin }} {{ aot_bin }}
     @echo "Built: {{ aot_bin }}"
+    @du -h {{ aot_bin }}
 
 # Build Docker image
 build-docker:
     docker build -t {{ docker_image }} .
     @echo "Built: {{ docker_image }}"
+    @docker images {{ docker_image }} --format "table {{{{.Size}}}}"
 
 # Build everything
 build-all: build-aot build-docker
