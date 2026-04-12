@@ -1,0 +1,43 @@
+wasm_target := "wasm32-wasip1"
+bin_name := "wasmedge-http-demo"
+wasm_bin := "demo.wasm"
+aot_bin := "demo_aot.wasm"
+docker_image := "wasmedge-demo:latest"
+
+# Build WASM interpreter binary
+build-wasm:
+    cargo build --target {{ wasm_target }} --release
+    cp target/{{ wasm_target }}/release/{{ bin_name }}.wasm {{ wasm_bin }}
+    @echo "Built: {{ wasm_bin }}"
+
+# Build WASM AOT binary (requires wasmedge)
+build-aot: build-wasm
+    wasmedge compile {{ wasm_bin }} {{ aot_bin }}
+    @echo "Built: {{ aot_bin }}"
+
+# Build Docker image
+build-docker:
+    docker build -t {{ docker_image }} .
+    @echo "Built: {{ docker_image }}"
+
+# Build everything
+build-all: build-aot build-docker
+
+# Run benchmark (interp|aot|docker|all)
+bench target="all":
+    python3 scripts/benchmark.py {{ target }}
+
+# Quick smoke test
+test-wasm: build-wasm
+    wasmedge --dir .:. {{ wasm_bin }} health
+
+test-aot: build-aot
+    wasmedge --dir .:. {{ aot_bin }} health
+
+test-docker: build-docker
+    docker run --rm {{ docker_image }} health
+
+# Clean build artifacts
+clean:
+    rm -f {{ wasm_bin }} {{ aot_bin }}
+    cargo clean
